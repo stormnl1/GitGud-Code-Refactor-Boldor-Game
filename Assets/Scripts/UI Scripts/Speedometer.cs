@@ -4,14 +4,18 @@ using System;
 
 public class Speedometer : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private Rigidbody player;
     [SerializeField] private TextMeshProUGUI speedText;
     [SerializeField] private GameObject speedArrowRotationPoint;
+    [Space]
+    [Header("Settings")]
+    [SerializeField] private int rotationSmoothness; // How smoothly the Speed Arrow Rotates
+    [SerializeField] private float rotationOffset = 1.2f; // The higher this value the more the arrow rotates  
 
-    [SerializeField] private float Speed;
-    [SerializeField] private float Rotation;
+    private float Speed;
+    private float Rotation;
     private Quaternion startingRotation;
-        
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,7 +28,6 @@ public class Speedometer : MonoBehaviour
     {
         SpeedText();
         SpeedArrowRotation();
-        Debug.Log($"Speed: {Speed}, Rotation: {Rotation}");
     }
 
     private void SpeedText()
@@ -34,9 +37,10 @@ public class Speedometer : MonoBehaviour
         speedText.text = _speed.ToString() + "km/h"; 
     }
 
-    private void SpeedArrowRotation()
+    private void SpeedArrowRotation() // Rotates the speed arrow smoothly with linear interpolation and stops at a maximum rotation value
     {
-        Rotation = -Mathf.Clamp(Speed, 0f, 180f);
+        float targetRotation = -Mathf.Clamp(Speed * rotationOffset, 0f, 180f); 
+        Rotation = Mathf.Lerp(Rotation, targetRotation, rotationSmoothness * Time.deltaTime);
         speedArrowRotationPoint.transform.localRotation = startingRotation * Quaternion.Euler(0f, 0f, Rotation);
     }
 }
