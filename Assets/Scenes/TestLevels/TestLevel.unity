@@ -3354,11 +3354,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7794416520024243625, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
   m_PrefabInstance: {fileID: 153592392268997948}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1740316913 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6459478914566414742, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
-  m_PrefabInstance: {fileID: 153592392268997948}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1751362239
 GameObject:
   m_ObjectHideFlags: 0
@@ -3848,6 +3843,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 474894848914876525, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 32.524048
+      objectReference: {fileID: 0}
     - target: {fileID: 1220191480178816523, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4378,15 +4377,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3231210955085382758, guid: 6b72be29c79153a4da3434c172c0bec6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.17
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3231210955085382758, guid: 6b72be29c79153a4da3434c172c0bec6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.14
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 3231210955085382758, guid: 6b72be29c79153a4da3434c172c0bec6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -22.58
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3231210955085382758, guid: 6b72be29c79153a4da3434c172c0bec6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4416,10 +4415,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8565920201774475229, guid: 6b72be29c79153a4da3434c172c0bec6, type: 3}
-      propertyPath: overlayMenu
-      value: 
-      objectReference: {fileID: 1740316913}
+    - target: {fileID: 8955401816152241701, guid: 6b72be29c79153a4da3434c172c0bec6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
