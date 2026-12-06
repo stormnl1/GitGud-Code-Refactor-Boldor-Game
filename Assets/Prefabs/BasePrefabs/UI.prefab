@@ -441,7 +441,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 32.524048, y: 26.599976}
+  m_AnchoredPosition: {x: 32.523926, y: 26.599976}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &7743404735263903768
@@ -3109,6 +3109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DashEnergyBar
   slider: {fileID: 2321348066297573376}
   player: {fileID: 0}
+  fillImage: {fileID: 1094639944132211853}
 --- !u!1 &7116792376689802639
 GameObject:
   m_ObjectHideFlags: 0

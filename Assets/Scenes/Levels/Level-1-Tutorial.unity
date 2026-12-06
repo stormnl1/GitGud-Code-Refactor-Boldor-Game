@@ -20804,6 +20804,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2195267040209719212, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908492746658495756, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4343523062235527129, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
       propertyPath: player
       value: 
