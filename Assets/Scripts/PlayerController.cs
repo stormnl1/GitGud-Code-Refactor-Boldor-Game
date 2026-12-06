@@ -18,12 +18,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float groundPoundForce = 15f;
-    [SerializeField] private float dashForce = 1000;
     [SerializeField] private float mouseSensitivity = 0.1f;
-    [SerializeField] private float maxDashSpeed = 100f;
-    [SerializeField] private float dashCooldown = 0.5f;
     [SerializeField] private float destroySpeed = 20f;
     [SerializeField] private float groundPoundCooldown = 0.5f;
+    
+    [Header("Dash Settings")]
+    [SerializeField] private float dashForce = 1000;
+    [SerializeField] private float dashCooldown = 0.5f;
+    [SerializeField] private float maxDashEnergy = 100f;
+    [SerializeField] private float dashCost = 50f;
+    [SerializeField] private float dashRegeneration = 20f;
+    public float CurrentDashEnergy { get; private set; }
 
     private bool isGrounded = true;
     private float lastDashTime;
@@ -47,6 +52,8 @@ public class PlayerController : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        CurrentDashEnergy = maxDashEnergy;
     }
 
     private void Update()
@@ -55,6 +62,8 @@ public class PlayerController : MonoBehaviour
         PlayerSpeed();
         InvincibilityIndicator();
         SpeedCheck();
+        RechargeDashEnergy();
+        Debug.Log(CurrentDashEnergy);
     }
 
     private void FixedUpdate()
@@ -90,9 +99,12 @@ public class PlayerController : MonoBehaviour
 
     public void DashBoost(InputAction.CallbackContext context) // Shift
     {
-        if (context.performed && Time.time >= lastDashTime + dashCooldown && playerSpeed < maxDashSpeed)
+        if (context.performed && Time.time >= lastDashTime + dashCooldown && 
+            CurrentDashEnergy >= dashCost)
         {
             rb.AddForce(cameraPivot.forward * dashForce, ForceMode.Impulse);
+            lastDashTime = Time.time;
+            CurrentDashEnergy -= dashCost;
         }
     }
 
@@ -125,7 +137,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    // for destroying "Destructible" and handling isGrounded
+    private void OnCollisionEnter(Collision collision) 
     {
         isGrounded = true;
 
@@ -135,7 +148,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    // for destroying targets
+    private void OnTriggerEnter(Collider other) 
     {
         if (other.gameObject.CompareTag("TargetPointTrigger"))
         {
@@ -219,6 +233,11 @@ public class PlayerController : MonoBehaviour
         {
             fireParticleSystem.SetActive(false);
         }
+    }
+
+    private void RechargeDashEnergy()
+    {
+        CurrentDashEnergy = Mathf.Clamp(CurrentDashEnergy + dashRegeneration * Time.deltaTime, 0, maxDashEnergy);
     }
 }
 

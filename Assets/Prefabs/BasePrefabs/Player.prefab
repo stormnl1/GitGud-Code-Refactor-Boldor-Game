@@ -302,12 +302,15 @@ MonoBehaviour:
   moveSpeed: 5
   jumpForce: 700
   groundPoundForce: 1500
-  dashForce: 1000
   mouseSensitivity: 0.1
-  maxDashSpeed: 20
-  dashCooldown: 0.5
   destroySpeed: 20
   groundPoundCooldown: 0.5
+  dashForce: 1000
+  maxDashSpeed: 20
+  dashCooldown: 0.5
+  maxDashEnergy: 100
+  dashCost: 50
+  dashRegeneration: 20
 --- !u!114 &2897457500035892973
 MonoBehaviour:
   m_ObjectHideFlags: 0

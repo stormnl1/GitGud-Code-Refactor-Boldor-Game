@@ -6418,6 +6418,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 8318328185863239915}
+    - target: {fileID: 4511976338867575627, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 3764520968335751681}
     - target: {fileID: 8489907649613891368, guid: 6a897aecee3356746bd07f55e1571cde, type: 3}
       propertyPath: m_Name
       value: UI
