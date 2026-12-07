@@ -63,7 +63,6 @@ public class PlayerController : MonoBehaviour
         InvincibilityIndicator();
         SpeedCheck();
         RechargeDashEnergy();
-        Debug.Log(CurrentDashEnergy);
     }
 
     private void FixedUpdate()
