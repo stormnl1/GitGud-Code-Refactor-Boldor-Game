@@ -5,8 +5,9 @@ public class KingBoldorMovement : MonoBehaviour
     [Header("References")]
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform arenaCenter;
+    [SerializeField] private GameObject player;
 
-    [Header("Circular Movement")]
+    [Header("Circular Movement Settings")]
     [SerializeField] private float circleRadius = 15f;
     [SerializeField] private float lookAheadAngle = 30f;
     [SerializeField] private float moveSpeed = 10f;
@@ -15,6 +16,7 @@ public class KingBoldorMovement : MonoBehaviour
     private void FixedUpdate()
     {
         CircleMovement();
+        //ChasePlayer();
     }
 
     private void CircleMovement()
@@ -48,5 +50,11 @@ public class KingBoldorMovement : MonoBehaviour
         Vector3 _steering = _desiredVelocity - _currentVelocity;
 
         rb.AddForce(_steering * steeringStrength, ForceMode.Acceleration);
+    }
+
+    private void ChasePlayer()
+    {
+        Vector3 lookDirection = player.transform.position - transform.position; 
+        rb.AddForce(lookDirection * moveSpeed, ForceMode.Acceleration); 
     }
 }
