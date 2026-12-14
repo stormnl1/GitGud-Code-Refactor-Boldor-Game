@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public bool IsInvincible; // When the player is invincible it cannot be destroyed and the player is able to destroy "destructible"
+    public int DamageAmount = 10; // How much damage the player deals when colliding while invincible
+    [HideInInspector] public bool IsInvincible; // When the player is invincible it cannot be destroyed and the player is able to destroy "destructible"
 
     [Header("References")]
     [SerializeField] private Rigidbody rb;

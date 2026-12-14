@@ -8,6 +8,10 @@ public class KingBoldorController : MonoBehaviour
     [SerializeField] private GameObject player;
     [SerializeField] private GameManager gameManager;
 
+    [Header("Health Settings")]
+    [SerializeField] private int bossHealth = 100;
+    [SerializeField] private int maxHealth = 100;
+
     [Header("Circular Movement Settings")]
     [SerializeField] private float circleRadius = 15f;
     [SerializeField] private float lookAheadAngle = 30f;
@@ -31,8 +35,13 @@ public class KingBoldorController : MonoBehaviour
     public float MoveSpeed => moveSpeed;
     public float SteeringStrength => steeringStrength;
 
+    // state duration 
     public float CircleDuration => circleDuration;
     public float ChaseDuration => chaseDuration;
+
+    // Health 
+    public float CurrentHealth => bossHealth;
+    public float MaxHealth => maxHealth;
 
     private void Awake()
     {
@@ -43,6 +52,11 @@ public class KingBoldorController : MonoBehaviour
 
         // Enter the first state after both states have been created
         StateMachine.ChangeState(CircleState);
+    }
+
+    private void Update()
+    {
+        OnHealthDepleted();
     }
 
     private void FixedUpdate()
@@ -57,10 +71,26 @@ public class KingBoldorController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        // When the player collides with too little velocity
         if(collision.gameObject.CompareTag("Player") &&
         player.GetComponent<PlayerController>().IsInvincible == false)
         {
             gameManager.GameOver = true; 
+        }
+
+        // When the player collides with enough velocity
+        if(collision.gameObject.CompareTag("Player") &&
+        player.GetComponent<PlayerController>().IsInvincible)
+        {
+            bossHealth -= player.GetComponent<PlayerController>().DamageAmount;
+        }
+    }
+
+    private void OnHealthDepleted()
+    {
+        if(bossHealth <= 0)
+        {
+            Destroy(gameObject);
         }
     }
 }
