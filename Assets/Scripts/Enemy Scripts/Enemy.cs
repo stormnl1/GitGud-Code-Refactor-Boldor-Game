@@ -25,18 +25,23 @@ public abstract class Enemy : MonoBehaviour
 
     private void MoveTowardsPlayer()
     {
-        if (Vector3.Distance(transform.position, player.transform.position) < detectionRange) // Check if the player is within the detection range
+        // Check if the player is within the detection range
+        if (Vector3.Distance(transform.position, player.transform.position) < detectionRange) 
         {
-            Vector3 lookDirection = (player.transform.position - transform.position).normalized; // Calculate the direction towards the player
-            EnemyRb.AddForce(lookDirection * speed); // Move towards the player
+            // Calculate the direction towards the player
+            Vector3 lookDirection = (player.transform.position - transform.position).normalized; 
+            // Move towards the player
+            EnemyRb.AddForce(lookDirection * speed); 
         }
     }
 
     private void DeathBoundary()
-    {
-        if (transform.position.y < deathBoundary) // Check if the enemy has fallen below the death boundary
+    {   
+        // Check if the enemy has fallen below the death boundary
+        if (transform.position.y < deathBoundary) 
         {
-            Destroy(gameObject); // Destroy the enemy object
+            // Destroy the enemy object
+            Destroy(gameObject); 
         }
     }
 
@@ -47,5 +52,7 @@ public abstract class Enemy : MonoBehaviour
             OnPlayerCollision(collision);
         }
     }
-    protected abstract void OnPlayerCollision(Collision collision); // Abstract method to be implemented by derived classes for handling collisions
+    
+    // Abstract method to be implemented by derived classes for handling collisions
+    protected abstract void OnPlayerCollision(Collision collision); 
 }

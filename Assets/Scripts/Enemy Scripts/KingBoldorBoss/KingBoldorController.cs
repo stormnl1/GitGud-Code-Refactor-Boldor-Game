@@ -6,6 +6,7 @@ public class KingBoldorController : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform arenaCenter;
     [SerializeField] private GameObject player;
+    [SerializeField] private GameManager gameManager;
 
     [Header("Circular Movement Settings")]
     [SerializeField] private float circleRadius = 15f;
@@ -52,5 +53,14 @@ public class KingBoldorController : MonoBehaviour
     public void ReverseCircleDirection()
     {
         lookAheadAngle *= -1;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.CompareTag("Player") &&
+        player.GetComponent<PlayerController>().IsInvincible == false)
+        {
+            gameManager.GameOver = true; 
+        }
     }
 }

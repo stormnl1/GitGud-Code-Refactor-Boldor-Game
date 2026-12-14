@@ -29,8 +29,8 @@ public class KingBoldorChaseState : KingBoldorState
     public void ChasePlayer()
     {
         // Get player position
-        Vector3 lookDirection = boss.Player.transform.position - boss.transform.position;
+        Vector3 _lookDirection = boss.Player.transform.position - boss.transform.position;
         // Move towards player
-        boss.Rigidbody.AddForce(lookDirection * boss.MoveSpeed, ForceMode.Acceleration);
+        boss.Rigidbody.AddForce(_lookDirection * boss.MoveSpeed, ForceMode.Acceleration);
     }
 }
